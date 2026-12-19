@@ -1,17 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Pause, Play,  ArrowUpRight } from "lucide-react";
+import {
+  Pause,
+  Play,
+  ArrowUpRight,
+  ParkingCircle,
+  Handshake,
+  TrendingUp,
+  Building2,
+} from "lucide-react";
+import { Link } from "react-router-dom";
 
-import HeroVideo from "../assets/Vedio-2.mp4";
+import HeroVideo from "../assets/ev-dock-smart-charging.mp4";
 import SectionHeading from "./Common/SectionHeading";
 
 const VideoSection = () => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(true);
 
   const toggleVideo = () => {
     const video = videoRef.current;
-
     if (!video) return;
 
     if (video.paused) {
@@ -27,7 +35,6 @@ const VideoSection = () => {
 
   useEffect(() => {
     const video = videoRef.current;
-
     if (!video) return;
 
     const handlePlay = () => setIsPlaying(true);
@@ -42,181 +49,150 @@ const VideoSection = () => {
     };
   }, []);
 
+  const partnerSteps = [
+    {
+      step: "01",
+      icon: ParkingCircle,
+      title: "Monetize Your Idle Parking",
+      desc: "Turn unused commercial, hotel, or retail parking space into a high-demand EV charging asset.",
+    },
+    {
+      step: "02",
+      icon: Handshake,
+      title: "Zero-Hassle Turnkey Setup",
+      desc: "Partner with EV Dock—we handle charger installation, OCPP software, and 24/7 maintenance.",
+    },
+    {
+      step: "03",
+      icon: TrendingUp,
+      title: "Attract High-Value EV Footfall",
+      desc: "EV riders stop to charge, increasing dwell time, repeat visits, and passive charging revenue.",
+    },
+  ];
+
   return (
-    <section className="relative overflow-hidden bg-[#050708] py-20 sm:py-24 lg:py-28">
-
-      {/* =========================================================
-          BACKGROUND
-      ========================================================= */}
-
+    <section
+      aria-label="EV Dock Parking Host and Franchise Partnership Opportunity"
+      className="relative overflow-hidden bg-gradient-to-b from-[#040814] via-[#071226] to-[#040814] py-20 text-white sm:py-24 lg:py-28"
+    >
+      {/* =====================================================
+          DARK BLUE AMBIENT LIGHTING & SUBTLE GRID
+      ====================================================== */}
       <div className="pointer-events-none absolute inset-0">
-
-        {/* Main glow */}
-        <div className="absolute left-[55%] top-[48%] h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-400/[0.045] blur-[150px]" />
-
-        {/* Secondary glow */}
-        <div className="absolute -right-40 top-20 h-[420px] w-[420px] rounded-full bg-blue-500/[0.035] blur-[150px]" />
-
-        {/* Very subtle grid */}
+        <div className="absolute -left-28 top-1/4 h-[520px] w-[520px] rounded-full bg-blue-600/20 blur-[150px]" />
+        <div className="absolute right-0 top-1/2 h-[480px] w-[480px] -translate-y-1/2 rounded-full bg-cyan-500/15 blur-[140px]" />
         <div
-          className="absolute inset-0 opacity-[0.018]"
+          className="absolute inset-0 opacity-[0.04]"
           style={{
-            backgroundImage: `
-              linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px)
-            `,
-            backgroundSize: "90px 90px",
+            backgroundImage:
+              "linear-gradient(rgba(147,197,253,0.4) 1px, transparent 1px), linear-gradient(90deg, rgba(147,197,253,0.4) 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
           }}
         />
-
       </div>
 
-      {/* =========================================================
-          CONTAINER
-      ========================================================= */}
-
-      <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-
-
-        {/* =======================================================
-            MAIN EXPERIENCE
-        ======================================================== */}
-
-        <div className="grid items-center lg:grid-cols-[0.95fr_0.8fr] lg:gap-24">
-
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_auto] lg:gap-20">
           {/* =====================================================
-              LEFT — CONTENT
+              LEFT COLUMN — BUSINESS & FRANCHISE PITCH (Matches Video)
           ====================================================== */}
-
-          <motion.div
-            initial={{ opacity: 0, x: -35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="pb-12 lg:pb-0"
-          >
-
+          <div>
             <SectionHeading
-              eyebrow="SMART CHARGING"
-              title="Charging is becoming"
+              eyebrow="EV DOCK PARTNER PROGRAM"
+              title="Turn your parking into"
               titleClassName="text-white"
-              highlight="intelligent."
-              description="A smarter way to charge. Designed for the next generation of electric mobility."
+              highlight="a business asset."
+              description="Every day, EV drivers pass by looking for a reliable charger. Partner with EV Dock to host a fast EV charging station and unlock a new revenue stream across India."
             />
 
-            {/* Accent */}
-            <div className="mt-8 flex items-center gap-4">
+            {/* 3-Step Partner Value Cards */}
+            <div className="mt-10 space-y-4">
+              {partnerSteps.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.step}
+                    className="group flex items-start gap-4 rounded-2xl border border-blue-400/15 bg-blue-950/30 p-4 backdrop-blur-md transition-all duration-300 hover:border-cyan-400/40 hover:bg-blue-900/35 sm:p-5"
+                  >
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/15 text-cyan-300 transition-colors duration-300 group-hover:bg-blue-500 group-hover:text-white">
+                      <Icon size={18} />
+                    </div>
 
-              <span className="h-px w-12 bg-cyan-400/60" />
-
-              <span className="text-[9px] uppercase tracking-[0.25em] text-slate-600">
-                Connected · Intelligent · Effortless
-              </span>
-
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2.5">
+                        <span className="text-xs font-bold tracking-wider text-cyan-400">
+                          {item.step}
+                        </span>
+                        <h3 className="text-base font-bold text-white">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
-            {/* CTA */}
-            <motion.button
-              whileHover={{ x: 4 }}
-              whileTap={{ scale: 0.98 }}
-              className="group mt-9 flex items-center gap-3 text-sm font-medium text-white"
-            >
-              Explore EV Dock
-
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 transition-all duration-300 group-hover:border-cyan-400/50 group-hover:bg-cyan-400/10">
+            {/* Crawl-able B2B & Franchise CTAs */}
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <Link
+                to="/partner"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-blue-500 px-6 py-3.5 text-xs font-bold text-white shadow-[0_12px_35px_rgba(59,130,246,0.35)] transition-all duration-300 hover:bg-cyan-400 hover:text-[#040814]"
+              >
+                <Building2 size={15} />
+                Partner with EV Dock Today
                 <ArrowUpRight
                   size={15}
                   className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
-              </span>
-            </motion.button>
+              </Link>
 
-            {/* =================================================
-                STATS
-            ================================================== */}
-
-            <div className="mt-12 grid max-w-[520px] grid-cols-3 border-t border-white/[0.07] pt-7">
-
-              {/* 1200+ */}
-              <div>
-                <p className="text-2xl font-light tracking-tight text-white sm:text-3xl">
-                  1200
-                  <span className="text-cyan-400">+</span>
-                </p>
-
-                <p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-slate-600">
-                  Stations
-                </p>
-              </div>
-
-              {/* 99% */}
-              <div className="border-l border-white/[0.07] pl-5 sm:pl-8">
-                <p className="text-2xl font-light tracking-tight text-white sm:text-3xl">
-                  99
-                  <span className="text-cyan-400">%</span>
-                </p>
-
-                <p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-slate-600">
-                  Uptime
-                </p>
-              </div>
-
-              {/* 24/7 */}
-              <div className="border-l border-white/[0.07] pl-5 sm:pl-8">
-                <p className="text-2xl font-light tracking-tight text-white sm:text-3xl">
-                  24/7
-                </p>
-
-                <p className="mt-2 text-[9px] uppercase tracking-[0.2em] text-slate-600">
-                  Support
-                </p>
-              </div>
-
+              <Link
+                to="/white-label"
+                className="inline-flex items-center gap-2 rounded-full border border-blue-300/25 bg-white/[0.04] px-6 py-3.5 text-xs font-bold text-white backdrop-blur-md transition-colors hover:border-cyan-400/50 hover:bg-blue-500/15"
+              >
+                Explore Franchise Models
+              </Link>
             </div>
-
-          </motion.div>
+          </div>
 
           {/* =====================================================
-              RIGHT — VIDEO
+              RIGHT COLUMN — MOBILE DEVICE FRAME (ORIGINAL 9:16 VIDEO)
           ====================================================== */}
-
           <motion.div
-            initial={{
-              opacity: 0,
-              y: 35,
-              scale: 0.96,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-            }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 0.9,
-              ease: "easeOut",
-            }}
-            className="relative mx-auto w-full max-w-[330px]"
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6 }}
+            className="relative mx-auto w-full max-w-[330px] lg:mx-0"
           >
+            {/* Blue Glow Behind Phone */}
+            <div className="pointer-events-none absolute -inset-8 rounded-[56px] bg-gradient-to-tr from-blue-600/35 via-cyan-400/20 to-indigo-500/30 blur-2xl" />
 
-            {/* Glow behind video */}
-            <div className="pointer-events-none absolute -inset-14 rounded-full bg-cyan-400/[0.055] blur-[85px]" />
+            {/* Hardware Side Buttons */}
+            <div className="pointer-events-none absolute -left-[3px] top-28 h-8 w-[3px] rounded-l-sm bg-slate-600" />
+            <div className="pointer-events-none absolute -left-[3px] top-40 h-12 w-[3px] rounded-l-sm bg-slate-600" />
+            <div className="pointer-events-none absolute -left-[3px] top-56 h-12 w-[3px] rounded-l-sm bg-slate-600" />
+            <div className="pointer-events-none absolute -right-[3px] top-44 h-16 w-[3px] rounded-r-sm bg-slate-600" />
 
-            {/* Vertical accent */}
-            <div className="absolute -right-10 top-1/2 hidden h-24 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-cyan-400/40 to-transparent lg:block" />
+            {/* Outer Metallic Phone Chassis */}
+            <div className="relative rounded-[48px] border-[2px] border-blue-300/25 bg-gradient-to-b from-[#1a2639] via-[#0d1524] to-[#162235] p-[10px] shadow-[0_35px_90px_rgba(0,0,0,0.75)]">
+              {/* Inner Black Glass Bezel */}
+              <div className="relative overflow-hidden rounded-[38px] border border-white/10 bg-black">
+                {/* Dynamic Island / Speaker Notch */}
+                <div className="pointer-events-none absolute left-1/2 top-3 z-20 flex h-6 w-28 -translate-x-1/2 items-center justify-between rounded-full border border-white/10 bg-black/90 px-3 shadow-md">
+                  <span className="h-1.5 w-8 rounded-full bg-slate-800" />
+                  <span className="h-2 w-2 rounded-full bg-blue-950 ring-1 ring-blue-400/40" />
+                </div>
 
-            {/* =================================================
-                VIDEO FRAME
-            ================================================== */}
-
-            <div className="relative rounded-[30px] border border-white/[0.1] bg-white/[0.025] p-1 shadow-[0_40px_100px_rgba(0,0,0,0.65)]">
-
-              <div className="relative h-[440px] overflow-hidden rounded-[26px] bg-black sm:h-[500px] lg:h-[540px]">
-
-                {/* Video */}
+                {/* Original Aspect Ratio Video (Zero Cropping) */}
                 <video
                   ref={videoRef}
                   src={HeroVideo}
+                  aria-label="EV Dock business partnership video showing how commercial parking spaces earn revenue with EV chargers"
                   autoPlay
                   muted
                   loop
@@ -224,116 +200,45 @@ const VideoSection = () => {
                   preload="metadata"
                   onPlay={() => setIsPlaying(true)}
                   onPause={() => setIsPlaying(false)}
-                  className="absolute inset-0 h-full w-full object-cover"
+                  className="block h-auto w-full"
                 />
 
-                {/* Cinematic overlay */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
-
-                {/* Top metadata */}
-                <div className="absolute left-5 right-5 top-5 flex items-center justify-between">
-
-                  <div className="flex items-center gap-2 rounded-full border border-white/10 bg-black/25 px-3 py-1.5 backdrop-blur-md">
-
-                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
-
-                    <span className="text-[8px] font-medium uppercase tracking-[0.2em] text-white/60">
-                      EV Dock
-                    </span>
-
-                  </div>
-
-                  <span className="text-[9px] tracking-[0.2em] text-white/30">
-                    01
+                {/* Top Overlay Badge */}
+                <div className="absolute left-3.5 right-3.5 top-11 z-10 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                    Business Host
                   </span>
 
+                  <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[10px] font-bold text-cyan-300 backdrop-blur-md">
+                    Pan-India
+                  </span>
                 </div>
 
-                {/* =================================================
-                    PLAY / PAUSE
-                ================================================== */}
-
+                {/* Play / Pause Button */}
                 <button
                   type="button"
                   onClick={toggleVideo}
-                  aria-label={isPlaying ? "Pause video" : "Play video"}
-                  className="absolute bottom-5 right-5 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white shadow-xl backdrop-blur-xl transition-all duration-300 hover:scale-105 hover:border-cyan-400/60 hover:bg-black/60"
+                  aria-label={
+                    isPlaying
+                      ? "Pause partner opportunity video"
+                      : "Play partner opportunity video"
+                  }
+                  className="absolute bottom-6 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/60 text-white shadow-lg backdrop-blur-md transition-transform duration-200 hover:scale-105 hover:border-cyan-400 hover:bg-blue-500"
                 >
                   {isPlaying ? (
-                    <Pause
-                      size={15}
-                      fill="currentColor"
-                    />
+                    <Pause size={15} fill="currentColor" />
                   ) : (
-                    <Play
-                      size={15}
-                      fill="currentColor"
-                      className="ml-0.5"
-                    />
+                    <Play size={15} fill="currentColor" className="ml-0.5" />
                   )}
                 </button>
 
-                {/* Bottom video label */}
-                <div className="absolute bottom-5 left-5">
-
-                  <p className="text-[8px] uppercase tracking-[0.25em] text-white/40">
-                    Intelligent Mobility
-                  </p>
-
-                </div>
-
+                {/* Bottom iOS Home Indicator Bar */}
+                <div className="pointer-events-none absolute bottom-2 left-1/2 z-20 h-1 w-28 -translate-x-1/2 rounded-full bg-white/60" />
               </div>
-
             </div>
-
-            {/* =================================================
-                FLOATING STATUS
-            ================================================== */}
-
-            <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap">
-
-              <div className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-[#090c0e]/95 px-4 py-2.5 shadow-2xl backdrop-blur-xl">
-
-                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_9px_rgba(34,211,238,0.9)]" />
-
-                <span className="text-[8px] font-medium uppercase tracking-[0.18em] text-slate-500">
-                  Connected EV Network
-                </span>
-
-              </div>
-
-            </div>
-
           </motion.div>
-
         </div>
-
-        {/* =======================================================
-            BOTTOM STATEMENT
-        ======================================================== */}
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.7 }}
-          className="mt-16 border-t border-white/[0.06] pt-6 sm:mt-20"
-        >
-
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-
-            <p className="text-[10px] tracking-wide text-slate-700 sm:text-xs">
-              Intelligent charging. Seamless connectivity. Better mobility.
-            </p>
-
-            <p className="text-[8px] uppercase tracking-[0.25em] text-slate-700">
-              Built for the electric future
-            </p>
-
-          </div>
-
-        </motion.div>
-
       </div>
     </section>
   );

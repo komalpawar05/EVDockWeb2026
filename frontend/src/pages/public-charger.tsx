@@ -1,4 +1,6 @@
 import React from "react";
+import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -16,7 +18,7 @@ import {
   ShieldCheck,
   Gauge,
   CircleDollarSign,
-  Network
+  Network,
 } from "lucide-react";
 
 import Navbar from "../components/Navbar";
@@ -28,26 +30,30 @@ const chargers = [
   {
     power: "30",
     tag: "Urban",
-    title: "Compact DC",
-    description: "Ideal for hotels, cafés and urban destinations.",
+    title: "30 kW Compact DC Fast Charger",
+    description:
+      "CCS2 fast charger ideal for hotels, cafés, hospitals and urban commercial destinations.",
   },
   {
     power: "60",
     tag: "Popular",
-    title: "Business DC",
-    description: "Built for commercial properties and public locations.",
+    title: "60 kW Business DC Charger",
+    description:
+      "Dual-gun DC fast charging built for malls, offices, resorts and high-footfall public sites.",
   },
   {
     power: "80",
     tag: "Fastest",
-    title: "High Performance",
-    description: "Designed for high-traffic locations and EV fleets.",
+    title: "80 kW High-Performance DC",
+    description:
+      "Designed for busy highway corridors, commercial parking hubs and electric taxi fleets.",
   },
   {
     power: "200",
     tag: "Premium",
-    title: "Ultra Fast",
-    description: "Made for highways, buses, trucks and charging hubs.",
+    title: "200 kW Ultra-Fast Hub Charger",
+    description:
+      "High-output CCS2 charging for expressways, electric buses, trucks and public charging hubs.",
   },
 ];
 
@@ -55,61 +61,119 @@ const locations = [
   {
     icon: Hotel,
     title: "Hotels & Resorts",
-    text: "Create an EV-friendly experience for guests while they stay, dine or relax.",
+    text: "Attract EV travelers with 24/7 public EV charging while guests stay, dine or relax.",
   },
   {
     icon: Store,
     title: "Restaurants & Cafés",
-    text: "Turn waiting time into charging time and increase customer engagement.",
+    text: "Turn dining and waiting time into fast charging time to increase repeat customer visits.",
   },
   {
     icon: Route,
-    title: "Highways",
-    text: "Build reliable fast-charging destinations for long-distance EV journeys.",
+    title: "Highways & Expressways",
+    text: "Deploy reliable 60–200 kW DC fast chargers built for intercity EV travel across India.",
   },
   {
     icon: Building2,
-    title: "Commercial Spaces",
-    text: "Enable EV charging across offices, malls, business parks and parking areas.",
+    title: "Commercial Spaces & Malls",
+    text: "Monetize office complexes, retail malls, business parks and commercial parking areas.",
   },
   {
     icon: Truck,
-    title: "Fleet Operations",
-    text: "Support electric fleets with dependable charging infrastructure.",
+    title: "EV Fleet Operations",
+    text: "Power electric cabs, delivery vans and commercial fleets with dependable fast charging.",
   },
   {
     icon: MapPin,
-    title: "Public Hubs",
-    text: "Transform strategic locations into connected EV charging destinations.",
+    title: "Public Charging Hubs",
+    text: "Convert strategic city plots and parking lots into connected EV charging destinations.",
   },
 ];
 
 const advantages = [
   {
     icon: Gauge,
-    title: "Fast Charging",
-    text: "High-power DC charging designed to reduce charging downtime.",
+    title: "CCS2 DC Fast Charging",
+    text: "High-power 30–200 kW DC charging designed to drastically reduce vehicle downtime.",
   },
   {
     icon: Network,
-    title: "Connected Network",
-    text: "Build and manage charging infrastructure through one ecosystem.",
+    title: "OCPP Connected Network",
+    text: "Monitor sessions, uptime, energy usage and pricing through one smart charging ecosystem.",
   },
   {
     icon: ShieldCheck,
     title: "Reliable Infrastructure",
-    text: "Designed for businesses that need dependable charging availability.",
+    text: "Built for 24/7 public availability across commercial properties, highways and fleets.",
   },
   {
     icon: CircleDollarSign,
-    title: "Business Ready",
-    text: "Create new customer touchpoints and revenue opportunities.",
+    title: "Revenue & Business Ready",
+    text: "Monetize idle parking spaces, attract EV drivers and launch a scalable charging business.",
   },
 ];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      name: "Public DC Fast EV Charger Installation in India",
+      provider: {
+        "@type": "Organization",
+        name: "EV Dock",
+        url: "https://evdock.app/",
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "India",
+      },
+      serviceType:
+        "Commercial DC Fast EV Charging Infrastructure (30 kW, 60 kW, 80 kW, 200 kW CCS2)",
+      description:
+        "Turnkey deployment of 30–200 kW CCS2 DC fast EV chargers for hotels, restaurants, highways, commercial parking spaces, malls and electric fleets across India.",
+    },
+  ],
+};
 
 const PublicCharger: React.FC = () => {
   return (
     <div className="min-h-screen overflow-hidden bg-white text-slate-900">
+      <Helmet>
+        <title>
+          Public DC Fast EV Chargers (30–200 kW) | Hotels, Highways &amp; Commercial Spaces | EV Dock
+        </title>
+        <meta
+          name="description"
+          content="Deploy 30 kW, 60 kW, 80 kW &amp; 200 kW CCS2 DC fast EV chargers for hotels, restaurants, highways, commercial parking and fleets in India. Turnkey setup &amp; OCPP smart charging by EV Dock."
+        />
+        <link rel="canonical" href="https://evdock.app/public-charger" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="EV Dock" />
+        <meta
+          property="og:title"
+          content="Public DC Fast EV Chargers (30–200 kW) | EV Dock India"
+        />
+        <meta
+          property="og:description"
+          content="Turn your hotel, commercial property, highway stop or parking space into a revenue-generating DC fast EV charging destination with EV Dock."
+        />
+        <meta property="og:url" content="https://evdock.app/public-charger" />
+        <meta property="og:image" content="https://evdock.app/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+          name="twitter:title"
+          content="Public DC Fast EV Chargers (30–200 kW) | EV Dock India"
+        />
+        <meta
+          name="twitter:description"
+          content="Deploy CCS2 DC fast EV chargers for hotels, highways, malls and fleets across India with EV Dock."
+        />
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
+      </Helmet>
+
       <Navbar />
 
       {/* =====================================================
@@ -143,26 +207,26 @@ const PublicCharger: React.FC = () => {
               <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_14px_rgba(52,211,153,0.8)]" />
 
               <span className="text-[11px] font-bold tracking-[0.2em] text-blue-200">
-                PUBLIC EV CHARGING
+                PUBLIC EV CHARGING STATIONS INDIA
               </span>
             </div>
 
             <h1 className="mt-7 max-w-2xl text-5xl font-black leading-[1.02] tracking-[-0.045em] text-white sm:text-6xl lg:text-[68px]">
-              Turn your location into
+              Public DC Fast Chargers
               <span className="block bg-gradient-to-r from-blue-300 via-cyan-300 to-violet-300 bg-clip-text text-transparent">
-                an EV destination.
+                for your business.
               </span>
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-400 md:text-lg">
-              Deploy high-performance DC charging infrastructure for
-              businesses, highways, fleets and public destinations with
-              EV Dock.
+              Deploy 30–200 kW CCS2 DC fast EV charging infrastructure for
+              hotels, highways, fleets and commercial parking spaces across
+              India with EV Dock.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
+              <Link
+                to="/contact"
                 className="group inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-slate-950 shadow-2xl shadow-blue-950/30 transition hover:-translate-y-1 hover:bg-blue-50"
               >
                 Install a Charger
@@ -171,16 +235,16 @@ const PublicCharger: React.FC = () => {
                   size={17}
                   className="transition-transform group-hover:translate-x-1"
                 />
-              </button>
+              </Link>
 
-              <button
-                type="button"
+              <Link
+                to="/contact"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.06] px-6 py-3.5 text-sm font-bold text-white backdrop-blur transition hover:border-white/30 hover:bg-white/10"
               >
                 Become a Partner
 
                 <ArrowUpRight size={17} />
-              </button>
+              </Link>
             </div>
 
             {/* Stats */}
@@ -197,11 +261,11 @@ const PublicCharger: React.FC = () => {
 
               <div className="border-l border-white/10 pl-5">
                 <p className="text-2xl font-bold text-white md:text-3xl">
-                  DC
+                  CCS2
                 </p>
 
                 <p className="mt-1 text-[11px] text-slate-500">
-                  FAST CHARGING
+                  DC FAST CHARGING
                 </p>
               </div>
 
@@ -377,7 +441,7 @@ const PublicCharger: React.FC = () => {
                   </p>
 
                   <p className="text-xs font-bold text-white">
-                    Smart Charging
+                    OCPP Smart Charging
                   </p>
                 </div>
               </div>
@@ -405,20 +469,18 @@ const PublicCharger: React.FC = () => {
         </div>
 
         <div className="relative mx-auto max-w-7xl">
-
           {/* Header */}
           <div className="mx-auto max-w-3xl text-center">
-              <SectionHeading
-                eyebrow="CHARGER RANGE"
-                title="Power that fits"
-                highlight="your destination."
-                description="Flexible charging capacities designed for different locations, traffic levels and vehicle requirements."
-              />
+            <SectionHeading
+              eyebrow="CHARGER RANGE"
+              title="DC fast charger power"
+              highlight="for every destination."
+              description="Flexible 30 kW to 200 kW CCS2 charging capacities designed for hotels, commercial spaces, highways and EV fleet requirements."
+            />
           </div>
 
           {/* Charging spectrum */}
           <div className="relative mt-14">
-
             {/* Main line */}
             <div className="absolute left-0 right-0 top-[48px] hidden h-[2px] bg-gradient-to-r from-blue-100 via-blue-500 to-violet-500 lg:block" />
 
@@ -457,7 +519,6 @@ const PublicCharger: React.FC = () => {
 
                   {/* Content */}
                   <div className="mt-6 rounded-[24px] border border-slate-200 bg-white p-6 text-center shadow-[0_8px_30px_rgba(15,23,42,0.05)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-blue-200 group-hover:shadow-[0_20px_45px_rgba(37,99,235,0.1)]">
-
                     {/* Tag */}
                     <span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.15em] text-blue-600">
                       {charger.tag}
@@ -519,9 +580,9 @@ const PublicCharger: React.FC = () => {
               eyebrow="WHY EV DOCK"
               title="More than a charger."
               titleClassName="text-white"
-              highlight="A complete charging ecosystem."
+              highlight="A complete EV charging ecosystem."
               highlightClassName="bg-gradient-to-r from-blue-300 via-cyan-300 to-violet-300 bg-clip-text text-transparent"
-              description="EV Dock combines charging infrastructure, connected technology and business-ready solutions to help you build a smarter EV destination."
+              description="EV Dock combines CCS2 fast charging hardware, OCPP smart management software and turnkey installation to help you build a profitable EV destination in India."
               descriptionClassName="text-slate-400"
             />
           </div>
@@ -581,14 +642,13 @@ const PublicCharger: React.FC = () => {
         </div>
 
         <div className="relative mx-auto max-w-7xl">
-
           {/* Heading */}
           <SectionHeading
             centered
             eyebrow="SIMPLE PROCESS"
-            title="From location to"
-            highlight="charging network."
-            description="A simple path to bringing EV charging to your property."
+            title="From parking space to"
+            highlight="EV charging station."
+            description="A turnkey path to deploying public DC fast EV chargers at your property."
             titleClassName="text-slate-950"
             highlightClassName="bg-gradient-to-r from-[#1E5FA8] via-[#4B4FAE] to-[#7A3FAF] bg-clip-text text-transparent"
             descriptionClassName="text-slate-500"
@@ -596,7 +656,6 @@ const PublicCharger: React.FC = () => {
 
           {/* Process */}
           <div className="relative mt-12 md:mt-14">
-
             {/* Connecting line */}
             <div className="pointer-events-none absolute left-[16.66%] right-[16.66%] top-[31px] hidden h-[2px] bg-gradient-to-r from-blue-100 via-blue-400 to-violet-300 md:block" />
 
@@ -604,18 +663,18 @@ const PublicCharger: React.FC = () => {
               {[
                 {
                   number: "01",
-                  title: "Choose Your Location",
-                  text: "Tell us about your property, traffic and charging requirements.",
+                  title: "Share Your Location",
+                  text: "Tell us about your commercial property, power availability and expected EV traffic.",
                 },
                 {
                   number: "02",
                   title: "Deploy Infrastructure",
-                  text: "EV Dock helps configure the right charger and installation setup.",
+                  text: "EV Dock configures the right 30–200 kW charger, electrical setup and OCPP commissioning.",
                 },
                 {
                   number: "03",
-                  title: "Start Charging",
-                  text: "Launch your charging destination and serve EV customers.",
+                  title: "Start Charging & Earning",
+                  text: "Go live on the EV Dock network and serve public EV drivers and commercial fleets 24/7.",
                 },
               ].map((step, index) => (
                 <motion.div
@@ -651,7 +710,6 @@ const PublicCharger: React.FC = () => {
 
                   {/* Card */}
                   <div className="mt-5 rounded-[24px] border border-slate-200 bg-slate-50 p-6 text-center transition-all duration-300 group-hover:border-blue-200 group-hover:bg-white group-hover:shadow-[0_20px_50px_rgba(15,23,42,0.08)]">
-                    
                     {/* Small label */}
                     <div className="mb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-blue-600">
                       Step {step.number}
@@ -684,9 +742,9 @@ const PublicCharger: React.FC = () => {
             centered
             eyebrow="WHERE TO INSTALL"
             title="Built for"
-            highlight="every kind of destination."
-            description="Whether you operate a hotel, restaurant, highway location, commercial property or fleet, EV Dock can fit your charging requirements."
-            />
+            highlight="every commercial destination."
+            description="Whether you operate a hotel, restaurant, highway plaza, mall, commercial parking space or EV fleet, EV Dock fits your charging requirements."
+          />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {locations.map((location, index) => {
               const Icon = location.icon;
@@ -733,14 +791,17 @@ const PublicCharger: React.FC = () => {
                     {location.text}
                   </p>
 
-                  <div className="mt-6 flex items-center gap-1 text-xs font-bold text-blue-600">
+                  <Link
+                    to="/contact"
+                    className="mt-6 inline-flex items-center gap-1 text-xs font-bold text-blue-600"
+                  >
                     Explore Solution
 
                     <ArrowRight
                       size={14}
                       className="transition-transform group-hover:translate-x-1"
                     />
-                  </div>
+                  </Link>
                 </motion.div>
               );
             })}
@@ -769,10 +830,8 @@ const PublicCharger: React.FC = () => {
             />
 
             <div className="relative grid items-center gap-14 p-7 md:p-12 lg:grid-cols-[1.15fr_0.85fr] lg:p-16">
-
               {/* LEFT */}
               <div>
-
                 {/* Eyebrow */}
                 <div className="mb-7 flex items-center gap-3">
                   <span className="h-px w-8 bg-blue-500" />
@@ -784,7 +843,6 @@ const PublicCharger: React.FC = () => {
 
                 {/* Heading */}
                 <h2 className="max-w-3xl text-[42px] font-semibold leading-[0.98] tracking-[-0.045em] text-white sm:text-5xl md:text-6xl lg:text-[68px]">
-
                   Power the
                   <br />
 
@@ -797,20 +855,19 @@ const PublicCharger: React.FC = () => {
                   <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-violet-400 bg-clip-text text-transparent">
                     of mobility.
                   </span>
-
                 </h2>
 
                 {/* Description */}
                 <p className="mt-7 max-w-xl text-sm leading-7 text-slate-400 md:text-base">
                   Turn your property into a smart EV charging destination.
-                  Partner with EV Dock and help create a connected charging
-                  network built for the future.
+                  Partner with EV Dock to deploy commercial AC &amp; DC fast
+                  chargers across India.
                 </p>
 
                 {/* CTA */}
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <button
-                    type="button"
+                  <Link
+                    to="/contact"
                     className="group inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-slate-900 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                   >
                     Become a Partner
@@ -818,25 +875,22 @@ const PublicCharger: React.FC = () => {
                       size={17}
                       className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
                     />
-                  </button>
+                  </Link>
 
-                  <button
-                    type="button"
+                  <Link
+                    to="/stations"
                     className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur transition-all duration-300 hover:bg-white/[0.09]"
                   >
-                    Explore Solutions
+                    View Charging Network
                     <ArrowRight size={17} />
-                  </button>
+                  </Link>
                 </div>
               </div>
 
               {/* RIGHT */}
               <div className="relative">
-
                 <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl">
-
                   <div className="flex items-center justify-between">
-
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-400">
                       <BatteryCharging size={22} />
                     </div>
@@ -844,7 +898,6 @@ const PublicCharger: React.FC = () => {
                     <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
                       Partner Network
                     </span>
-
                   </div>
 
                   <div className="mt-8">
@@ -853,10 +906,9 @@ const PublicCharger: React.FC = () => {
                     </p>
 
                     <div className="mt-4 space-y-3">
-
                       <div className="flex items-center justify-between border-b border-white/10 pb-3">
                         <span className="text-sm text-slate-300">
-                          Hotels & Restaurants
+                          Hotels &amp; Restaurants
                         </span>
                         <ArrowUpRight size={15} className="text-blue-400" />
                       </div>
@@ -870,25 +922,22 @@ const PublicCharger: React.FC = () => {
 
                       <div className="flex items-center justify-between">
                         <span className="text-sm text-slate-300">
-                          Fleets & Parking
+                          Fleets &amp; Parking
                         </span>
                         <ArrowUpRight size={15} className="text-violet-400" />
                       </div>
-
                     </div>
                   </div>
-
                 </div>
 
                 {/* Decorative circle */}
                 <div className="absolute -bottom-8 -right-8 h-28 w-28 rounded-full border border-blue-400/10 bg-blue-500/10 blur-xl" />
-
               </div>
-
             </div>
           </div>
         </div>
       </section>
+
       <Footer />
       <BackToTop />
     </div>
