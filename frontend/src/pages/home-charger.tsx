@@ -521,7 +521,7 @@ const ACHomeCharger: React.FC = () => {
 
               <p className="mt-6 max-w-xl text-base leading-7 text-slate-400 md:text-lg">
                 Explore EV Dock&apos;s range of 3.3 kW, 7.4 kW, 22 kW Type-2 AC,
-                14 kW Dual CCS2 and Hybrid chargers — engineered for safe,
+                14 kW Dual CCS2 and Hybrid chargers engineered for safe,
                 connected charging at homes, apartments and workplaces.
               </p>
 

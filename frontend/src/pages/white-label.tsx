@@ -970,7 +970,7 @@ const WhiteLabel: React.FC = () => {
 
                 <p className="mt-6 max-w-lg text-sm leading-7 text-slate-400 sm:text-base">
                   Launch your own EV charging ecosystem with a powerful
-                  CMS, branded mobile app and OCPI connectivity — without
+                  CMS, branded mobile app and OCPI connectivity without
                   building the technology from scratch.
                 </p>
 
@@ -1127,7 +1127,7 @@ const WhiteLabel: React.FC = () => {
 
                 <p className="mt-5 text-sm leading-7 text-slate-500">
                   Give your operations team a single command center to
-                  manage every part of your EV charging business — from
+                  manage every part of your EV charging business from
                   charger availability and station operations to customers,
                   pricing, payments and performance.
                 </p>

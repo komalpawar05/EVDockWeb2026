@@ -133,7 +133,7 @@ const AppSection = () => {
             <SectionHeading
               title="Your EV charging"
               highlight="made simple."
-              description="Find nearby charging stations, check live availability, start charging, and pay securely—all from one sleek mobile app built for Indian EV drivers."
+              description="Find nearby charging stations, check live availability, start charging, and pay securely all from one sleek mobile app built for Indian EV drivers."
             />
 
             {/* Features */}

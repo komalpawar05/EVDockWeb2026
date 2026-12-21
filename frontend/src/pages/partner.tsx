@@ -45,6 +45,8 @@ const partnerSchema = {
         "@type": "Organization",
         name: "EV Dock",
         url: "https://evdock.app",
+        email: "evdockin@gmail.com",
+        telephone: "+91-8369570907",
       },
       areaServed: {
         "@type": "Country",
@@ -75,40 +77,58 @@ const partnerSchema = {
 };
 
 /* =========================================================
-   CURRENT PARTNERS SHOWCASE
+   CURRENT PARTNERS SHOWCASE (PAN-INDIA)
 ========================================================= */
+const partnerRegions = [
+  "All India",
+  "West India",
+  "South India",
+  "North India",
+  "Fleets & OCPI",
+] as const;
+
+type PartnerRegion = (typeof partnerRegions)[number];
+
 const currentPartnerHubs = [
   {
-    category: "Commercial & IT Parks",
-    partnerName: "Metro Business Hubs",
-    location: "Mumbai • Pune • Bengaluru",
+    region: "West India" as PartnerRegion,
+    category: "West India Hubs",
+    partnerName: "Commercial, Airport & Business Parks",
+    location: "Mumbai • Thane • Pune • Goa • Gujarat",
     chargers: "180+ Active Chargers",
-    spec: "60 kW CCS2 DC & 7.4 kW AC",
+    spec: "60 kW CCS2 DC & Type-2 14.8 kW AC",
     status: "Operational 24/7",
+    accent: "from-[#1E5FA8] to-cyan-500",
   },
   {
-    category: "Hospitality & Resorts",
-    partnerName: "Destination Hotel Partners",
-    location: "Lonavala • Jaipur • Goa",
-    chargers: "95+ Guest Bays",
-    spec: "Overnight AC & Fast DC",
+    region: "South India" as PartnerRegion,
+    category: "South India Hubs",
+    partnerName: "Hotels, IT Parks & City Destinations",
+    location: "Bengaluru • Hyderabad • Kochi • Vizag • Trivandrum",
+    chargers: "145+ Guest & Public Bays",
+    spec: "60 kW / 30 kW DC & Type-2 14.8 kW AC",
     status: "Operational 24/7",
+    accent: "from-[#4B4FAE] to-indigo-500",
   },
   {
-    category: "Highway & Retail Plazas",
-    partnerName: "Expressway Food & Fuel Hubs",
-    location: "NH-48 • Mumbai–Pune • NH-44",
-    chargers: "140+ Ultra-Fast Guns",
-    spec: "120 kW Dual-Gun DC",
+    region: "North India" as PartnerRegion,
+    category: "North India & Corridors",
+    partnerName: "Metro, Leisure & Highway Plazas",
+    location: "Delhi NCR • Gurugram • Udaipur • Rishikesh",
+    chargers: "110+ Fast Charging Guns",
+    spec: "DC Fast CCS2 & Dual-Connector AC",
     status: "Operational 24/7",
+    accent: "from-cyan-500 to-blue-600",
   },
   {
+    region: "Fleets & OCPI" as PartnerRegion,
     category: "Enterprise & EV Fleets",
-    partnerName: "Last-Mile & Cab Fleet Depots",
-    location: "Delhi NCR • Hyderabad • Thane",
-    chargers: "85+ Dedicated Bays",
-    spec: "RFID + Auto-Charge Enabled",
+    partnerName: "Last-Mile, Cab & OCPI Roaming Depots",
+    location: "Pan-India • 30+ Cities Connected",
+    chargers: "85+ Dedicated Fleet Bays",
+    spec: "RFID, Auto-Charge & OCPI Enabled",
     status: "Operational 24/7",
+    accent: "from-[#7A3FAF] to-[#C93C8F]",
   },
 ];
 
@@ -264,7 +284,13 @@ const fadeUp: Variants = {
 ========================================================= */
 const Partner = () => {
   const [activeStep, setActiveStep] = useState(0);
+  const [activeRegion, setActiveRegion] = useState<PartnerRegion>("All India");
+
   const currentStep = howItWorksSteps[activeStep];
+  const filteredHubs =
+    activeRegion === "All India"
+      ? currentPartnerHubs
+      : currentPartnerHubs.filter((hub) => hub.region === activeRegion);
 
   return (
     <>
@@ -317,7 +343,7 @@ const Partner = () => {
         <Navbar />
 
         {/* =====================================================
-            1. MINIMAL HERO BANNER
+1. MINIMAL HERO BANNER
         ====================================================== */}
         <section className="relative isolate overflow-hidden bg-[#06111f]">
           <div className="absolute inset-0 -z-20">
@@ -331,11 +357,7 @@ const Partner = () => {
           <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#06111f]/75 via-[#06111f]/80 to-[#06111f]" />
 
           <div className="relative z-10 mx-auto max-w-4xl px-5 pb-16 pt-28 text-center sm:px-8 md:pb-20 md:pt-36">
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={fadeUp}
-            >
+            <motion.div initial="hidden" animate="visible" variants={fadeUp}>
               <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-4 py-1.5 backdrop-blur-md">
                 <span className="h-2 w-2 rounded-full bg-cyan-400" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/80">
@@ -372,78 +394,150 @@ const Partner = () => {
         </section>
 
         {/* =====================================================
-            2. CURRENT PARTNERS (SOCIAL PROOF FIRST)
+2. CURRENT PARTNERS (PAN-INDIA + REGION FILTER)
         ====================================================== */}
         <div id="current-partners">
           <PartnerSection />
 
           <section
-            aria-label="Current EV Dock Partners"
-            className="relative border-t border-slate-100 bg-white py-16 md:py-20"
+            aria-label="Current EV Dock Pan-India Charging Partners"
+            className="relative border-t border-slate-100 bg-white py-16 md:py-24"
           >
             <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-12">
-              <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              {/* Header Row */}
+              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                 <SectionHeading
-                  eyebrow="CURRENT PARTNERS"
-                  title="Powering leading locations"
+                  eyebrow="PAN-INDIA NETWORK"
+                  title="Live EV charging hubs"
                   highlight="across India."
-                  description="Explore how our current property, hospitality, highway, and fleet partners run live EV charging hubs with EV Dock."
+                  description="Trusted by hotels, IT parks, highway plazas, and EV fleet depots across 30+ Indian cities with 24/7 CCS2 DC fast and Type-2 AC charging."
                 />
 
-                <div className="inline-flex items-center gap-2 self-start rounded-full border border-emerald-200 bg-emerald-50/80 px-4 py-2 text-xs font-bold text-emerald-700 md:self-end">
+                <div className="inline-flex items-center gap-2.5 self-start rounded-full border border-emerald-200 bg-emerald-50/90 px-4 py-2 text-xs font-bold text-emerald-700 shadow-sm lg:self-end">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-                  <span>500+ Live Partner Chargers</span>
+                  <span>520+ Live Pan-India Chargers</span>
                 </div>
               </div>
 
-              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {currentPartnerHubs.map((hub, index) => (
-                  <motion.article
-                    key={hub.partnerName}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.45, delay: index * 0.07 }}
-                    className="group flex flex-col justify-between rounded-[24px] border border-slate-200/90 bg-[#F8FAFC] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-[0_18px_40px_rgba(15,23,42,0.06)]"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1E5FA8]">
-                          {hub.category}
-                        </span>
-                        <CheckCircle2
-                          size={16}
-                          className="shrink-0 text-emerald-500"
-                        />
+              {/* Interactive Region Filter Tabs */}
+              <div
+                role="tablist"
+                aria-label="Filter EV charging hubs by region"
+                className="mt-8 flex flex-wrap gap-2"
+              >
+                {partnerRegions.map((region) => {
+                  const isActive = activeRegion === region;
+                  return (
+                    <button
+                      key={region}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setActiveRegion(region)}
+                      className={`rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                        isActive
+                          ? "bg-[#08111F] text-white shadow-md"
+                          : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-blue-200 hover:bg-blue-50/60 hover:text-[#1E5FA8]"
+                      }`}
+                    >
+                      {region}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Cards Grid */}
+              <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <AnimatePresence mode="popLayout">
+                  {filteredHubs.map((hub, index) => (
+                    <motion.article
+                      key={hub.partnerName}
+                      layout
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
+                      transition={{ duration: 0.35, delay: index * 0.05 }}
+                      itemScope
+                      itemType="https://schema.org/Place"
+                      className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-slate-200/90 bg-[#F8FAFC] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:bg-white hover:shadow-[0_18px_40px_rgba(15,23,42,0.07)]"
+                    >
+                      {/* Top Gradient Accent Bar */}
+                      <div
+                        aria-hidden="true"
+                        className={`absolute left-0 right-0 top-0 h-1 bg-gradient-to-r ${hub.accent} opacity-80 transition-opacity group-hover:opacity-100`}
+                      />
+
+                      <div>
+                        <div className="flex items-center justify-between gap-2 pt-1">
+                          <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1E5FA8]">
+                            {hub.category}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-600">
+                            <CheckCircle2
+                              size={13}
+                              className="shrink-0 text-emerald-500"
+                            />
+                            {hub.status}
+                          </span>
+                        </div>
+
+                        <h3
+                          itemProp="name"
+                          className="mt-4 text-base font-bold leading-snug text-slate-950"
+                        >
+                          {hub.partnerName}
+                        </h3>
+
+                        <p
+                          itemProp="address"
+                          className="mt-2 flex items-start gap-1.5 text-xs font-medium leading-relaxed text-slate-500"
+                        >
+                          <MapPin
+                            size={13}
+                            className="mt-0.5 shrink-0 text-[#4B4FAE]"
+                          />
+                          <span>{hub.location}</span>
+                        </p>
                       </div>
 
-                      <h3 className="mt-4 text-base font-bold text-slate-950">
-                        {hub.partnerName}
-                      </h3>
+                      <div className="mt-6 space-y-1.5 border-t border-slate-200/80 pt-4">
+                        <p className="text-sm font-bold text-slate-900">
+                          {hub.chargers}
+                        </p>
+                        <p className="inline-flex items-center gap-1.5 rounded-md bg-white px-2 py-1 text-[11px] font-medium text-slate-600 ring-1 ring-slate-200/80">
+                          <Zap size={11} className="text-[#1E5FA8]" />
+                          {hub.spec}
+                        </p>
+                      </div>
+                    </motion.article>
+                  ))}
+                </AnimatePresence>
+              </div>
 
-                      <p className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-slate-500">
-                        <MapPin size={13} className="shrink-0 text-[#4B4FAE]" />
-                        <span>{hub.location}</span>
-                      </p>
-                    </div>
-
-                    <div className="mt-6 border-t border-slate-200/80 pt-4">
-                      <p className="text-xs font-bold text-slate-900">
-                        {hub.chargers}
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-slate-500">
-                        {hub.spec}
-                      </p>
-                    </div>
-                  </motion.article>
-                ))}
+              {/* Bottom Mini CTA Strip */}
+              <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200/80 bg-slate-50/80 px-6 py-4 sm:flex-row sm:items-center">
+                <p className="text-xs font-medium text-slate-600 sm:text-sm">
+                  Don&apos;t see your city listed? We install turnkey EV
+                  charging stations across all Tier-1, Tier-2, and highway
+                  locations in India.
+                </p>
+                <a
+                  href="#partner-form"
+                  className="group inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[#1E5FA8] transition hover:text-[#174d8a] sm:text-sm"
+                >
+                  List your location
+                  <ArrowRight
+                    size={14}
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+                </a>
               </div>
             </div>
           </section>
         </div>
 
         {/* =====================================================
-            3. BECOME A PARTNER (PARTNERSHIP TYPES)
+3. BECOME A PARTNER (PARTNERSHIP TYPES)
         ====================================================== */}
         <section
           id="become-partner"
@@ -521,7 +615,7 @@ const Partner = () => {
         </section>
 
         {/* =====================================================
-            4. PARTNERSHIP MODELS
+4. PARTNERSHIP MODELS
         ====================================================== */}
         <section id="partnership-models" className="bg-white py-24 md:py-28">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -620,7 +714,7 @@ const Partner = () => {
         </section>
 
         {/* =====================================================
-            5. WHY EV DOCK
+5. WHY EV DOCK
         ====================================================== */}
         <section className="relative overflow-hidden bg-[#07111F] py-24 md:py-28">
           <div className="absolute right-[-150px] top-[-180px] h-[550px] w-[550px] rounded-full bg-blue-600/20 blur-[140px]" />
@@ -676,7 +770,7 @@ const Partner = () => {
         </section>
 
         {/* =====================================================
-            6. HOW IT WORKS
+6. HOW IT WORKS
         ====================================================== */}
         <section
           id="how-it-works"
@@ -842,7 +936,7 @@ const Partner = () => {
         </section>
 
         {/* =====================================================
-            7. PRODUCTS & SERVICES
+7. PRODUCTS & SERVICES
         ====================================================== */}
         <section className="bg-slate-50 py-20 md:py-24">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -887,7 +981,7 @@ const Partner = () => {
         </section>
 
         {/* =====================================================
-            8. PARTNER FORM
+8. PARTNER FORM
         ====================================================== */}
         <section
           id="partner-form"
@@ -960,7 +1054,7 @@ const Partner = () => {
         </section>
 
         {/* =====================================================
-            9. FINAL CTA
+9. FINAL CTA
         ====================================================== */}
         <section className="px-6 pb-24">
           <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[40px] bg-[#07111F] px-7 py-20 text-center md:px-16">

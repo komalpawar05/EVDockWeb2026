@@ -24,11 +24,11 @@ const Footer = () => {
   ];
 
   const legalLinks = [
-    { label: "Privacy Policy", path: "/privacy-policy" },
-    { label: "Terms & Conditions", path: "/terms-conditions" },
-    { label: "Data Policy", path: "/data-policy" },
-    { label: "Refund & Cancellation", path: "/refund-cancellation" },
-    { label: "General Terms", path: "/general-terms" },
+    { label: "Privacy Policy", path: "/privacypolicy" },
+    { label: "Terms & Conditions", path: "/termconditions" },
+    { label: "Data Policy", path: "/datapolicy" },
+    { label: "Refund & Cancellation", path: "/refundpolicy" },
+    { label: "General Terms", path: "/generalterms" },
   ];
 
   return (
