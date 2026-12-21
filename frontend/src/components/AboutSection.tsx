@@ -84,7 +84,7 @@ const About = () => {
             <p className="text-sm leading-7 text-slate-600 sm:text-[15px]">
               EV Dock helps landowners, hotels, and commercial businesses across
               India install, monetize, and scale AC &amp; DC fast EV charging
-              stations—connecting your location directly to thousands of EV
+              stations connecting your location directly to thousands of EV
               drivers.
             </p>
 

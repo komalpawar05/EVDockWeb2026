@@ -60,7 +60,7 @@ const VideoSection = () => {
       step: "02",
       icon: Handshake,
       title: "Zero-Hassle Turnkey Setup",
-      desc: "Partner with EV Dock—we handle charger installation, OCPP software, and 24/7 maintenance.",
+      desc: "Partner with EV Dock we handle charger installation, OCPP software, and 24/7 maintenance.",
     },
     {
       step: "03",

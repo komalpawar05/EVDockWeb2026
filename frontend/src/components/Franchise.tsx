@@ -132,7 +132,7 @@ const Franchise = () => {
             eyebrow="EV DOCK FRANCHISE"
             title="Your entire EV business,"
             highlight="in your hands."
-            description="EV Dock gives EV charging franchise owners complete visibility across their network—from mobile control to real-time OCPP station monitoring and automated payouts."
+            description="EV Dock gives EV charging franchise owners complete visibility across their network from mobile control to real-time OCPP station monitoring and automated payouts."
           />
         </motion.div>
 

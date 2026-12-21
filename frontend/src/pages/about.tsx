@@ -571,7 +571,7 @@ const About = () => {
                   eyebrow="Who we are"
                   title="Building the charging"
                   highlight="for tomorrow."
-                  description="EV Dock is building the infrastructure layer for electric mobility — connecting charging stations, technology and businesses into one seamless ecosystem."
+                  description="EV Dock is building the infrastructure layer for electric mobility connecting charging stations, technology and businesses into one seamless ecosystem."
                 />
 
                 <motion.div

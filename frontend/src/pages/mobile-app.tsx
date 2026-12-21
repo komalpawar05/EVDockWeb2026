@@ -523,7 +523,7 @@ const MobileApp = () => {
                 eyebrow="02 / MONITOR"
                 title="Live session telemetry"
                 highlight="at your fingertips."
-                description="Grab a coffee while your EV charges. Track battery percentage, energy delivered, and charging speed from your phone—no need to walk back to the kiosk."
+                description="Grab a coffee while your EV charges. Track battery percentage, energy delivered, and charging speed from your phone no need to walk back to the kiosk."
               />
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">

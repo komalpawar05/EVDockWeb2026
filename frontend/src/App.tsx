@@ -21,11 +21,11 @@ import EVNetwork from "./pages/evnetwork";
 import WhiteLabel from "./pages/white-label";
 import ContactUs from "./pages/contact-us";
 import ChargerPage from  "./pages/chargerpage";
-import PrivacyPolicy from "./pages/privacy-policy";
-import TermsConditions from "./pages/terms-conditions";
-import GeneralTerms from "./pages/general-terms";
-import DataPolicy from "./pages/data-policy";
-import RefundPolicy from "./pages/refund-cancellation";
+import PrivacyPolicy from "./pages/privacypolicy";
+import TermsConditions from "./pages/termconditions";
+import GeneralTerms from "./pages/generalterms";
+import DataPolicy from "./pages/datapolicy";
+import RefundPolicy from "./pages/refundpolicy";
 import ScrollToTop from "./components/Common/ScrollToTop";
 import BackToTop from "./components/Common/BackToTop";
 
@@ -53,7 +53,7 @@ function Home() {
 
 function App() {
   return (
-    <BrowserRouter basename="/new/">
+    <BrowserRouter>
     <ScrollToTop />
       <Routes>
         {/* Home */}
@@ -92,19 +92,19 @@ function App() {
         />
         
         {/* Privacy-Policy */}
-        <Route path="/privacy-policy" element={<PrivacyPolicy/>}
+        <Route path="/privacypolicy" element={<PrivacyPolicy/>}
         />
         {/* TermsConditions  */}
-        <Route path="/terms-conditions" element={<TermsConditions />}
+        <Route path="/termconditions" element={<TermsConditions />}
         />
         {/* Data-Policy */}
-        <Route path="/data-policy" element={<DataPolicy/>}
+        <Route path="/datapolicy" element={<DataPolicy/>}
         />
         {/* Refund Policy */}
-        <Route path="/refund-cancellation" element={<RefundPolicy/>}
+        <Route path="/refundpolicy" element={<RefundPolicy/>}
         />
         {/* General-Terms */}
-        <Route path="/general-terms" element={<GeneralTerms/>}
+        <Route path="/generalterms" element={<GeneralTerms/>}
         />
         </Routes>
     </BrowserRouter>

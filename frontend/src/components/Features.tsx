@@ -44,7 +44,7 @@ const specialFeatures = [
     number: "04",
     icon: QrCode,
     title: "Instant UPI Charging",
-    description: "Scan QR and pay directly—zero wallet lock-in.",
+    description: "Scan QR and pay directly zero wallet lock-in.",
     tag: "Hassle-Free",
     to: "/public-charging",
   },
